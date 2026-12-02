@@ -1,4 +1,4 @@
-import { api, layout, table, countTo, showError, t, synBadge, groupButtons, typesFromUrl, typesQuery, syncTypesUrl } from '../app.js';
+import { api, layout, table, countTo, showError, t, groupButtons, typesFromUrl, typesQuery, syncTypesUrl } from '../app.js';
 import { esc, num, photoHtml } from '../safe.js';
 import { teamRowAttr, teamLogoHtml } from '../teams.js';
 layout('index.html');
@@ -13,7 +13,7 @@ const driverCell = (r) => {
   const p = r.profile;
   const number = p?.number != null && Number.isFinite(Number(p.number)) ? `<span class="drv-num">#${num(p.number)}</span>` : '';
   return `<div class="drv-cell">${photoHtml(p)}`
-    + `<span class="drv-name"><a href="driver.html?d=${encodeURIComponent(r.slug)}">${esc(r.driver)}</a>${synBadge(r)}</span>${number}</div>`;
+    + `<span class="drv-name"><a href="driver.html?d=${encodeURIComponent(r.slug)}">${esc(r.driver)}</a></span>${number}</div>`;
 };
 
 const cols = [

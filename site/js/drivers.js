@@ -1,4 +1,4 @@
-import { api, layout, showError, esc, t, synBadge } from '../app.js';
+import { api, layout, showError, esc, t } from '../app.js';
 import { num, photoSrc } from '../safe.js';
 import { teamColour, surname, byCarNumber, rememberTeams, bigPhoto } from '../teams.js';
 import { flagHtml, driverCountry } from '../flags.js';
@@ -15,7 +15,7 @@ const card = (d) => {
   return `<a class="dcard" href="driver.html?d=${encodeURIComponent(d.slug)}" style="--team:#${teamColour(p)}" aria-label="${esc(d.driver)}">
     ${photo ? `<img class="dcard-photo${photo.remote ? ' remote' : ''}" src="${photo.src}" alt="" ${photo.remote ? 'width="432" height="432"' : 'width="1336" height="2100"'} loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
     ${number}
-    <span class="dcard-name"><span class="dcard-first">${esc(first)}</span><span class="dcard-last">${flagHtml(driverCountry(d.driver), 'dcard-flag')}${esc(sur)}${synBadge(d)}</span></span></a>`;
+    <span class="dcard-name"><span class="dcard-first">${esc(first)}</span><span class="dcard-last">${flagHtml(driverCountry(d.driver), 'dcard-flag')}${esc(sur)}</span></span></a>`;
 };
 
 try {

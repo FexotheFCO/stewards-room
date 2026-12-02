@@ -1,4 +1,4 @@
-import { api, layout, table, countTo, caseColumns, showError, esc, t, tData, synBadge, groupButtons, typesFromUrl, typesQuery, syncTypesUrl } from '../app.js';
+import { api, layout, table, countTo, caseColumns, showError, esc, t, tData, groupButtons, typesFromUrl, typesQuery, syncTypesUrl } from '../app.js';
 import { gpChart } from '../charts.js';
 import { num, stripAccents, photoSrc } from '../safe.js';
 import { teamColour, byCarNumber, neighbours, rememberTeams, bigPhoto } from '../teams.js';
@@ -44,7 +44,7 @@ function buildHero(first) {
   const number = p?.number != null && Number.isFinite(Number(p.number)) ? `<span class="hero-num">${num(p.number)}</span>` : '';
   hero.innerHTML = `${photo ? `<img class="hero-photo${photo.remote ? ' remote' : ''}" src="${photo.src}" alt="" ${photo.remote ? 'width="884" height="884"' : 'width="1336" height="2100"'} referrerpolicy="no-referrer">` : ''}
     <div class="hero-info">
-      <div class="hero-head"><h1 class="hero-name">${esc(stripAccents(first.driver))}${synBadge({ syntheticCases: first.cases.filter((c) => c.synthetic).length, cases: first.cases.length })}</h1>${number}</div>
+      <div class="hero-head"><h1 class="hero-name">${esc(stripAccents(first.driver))}</h1>${number}</div>
       <div class="hero-team">${flagHtml(driverCountry(first.driver), 'hero-flag')}<span>${esc(p?.team ?? first.team ?? '')}</span></div>
       <div class="hero-licence"><span>${esc(t('col.licencePoints'))}</span><b>${points == null ? '—' : num(points)}/${LICENCE_LIMIT}</b></div>
       <dl class="hero-stats" id="heroStats"></dl>

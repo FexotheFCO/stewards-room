@@ -72,7 +72,7 @@ export function summarize(full, q = {}) {
   const totals = { ...blank(), deletedLaps: ds.deletedLaps.length };
   const drivers = new Map();
   const get = (name, team) => {
-    if (!drivers.has(name)) drivers.set(name, { driver: name, slug: driverSlug(name), team: team ?? null, ...blank(), deletedLaps: 0, points12m: null, syntheticCases: 0, _last: '' });
+    if (!drivers.has(name)) drivers.set(name, { driver: name, slug: driverSlug(name), team: team ?? null, ...blank(), deletedLaps: 0, points12m: null, _last: '' });
     const d = drivers.get(name);
     d.team ??= team ?? null;
     return d;
@@ -87,7 +87,6 @@ export function summarize(full, q = {}) {
   for (const c of ds.cases) {
     bump(totals, c);
     const d = get(c.driver, c.team);
-    if (c.synthetic) d.syntheticCases++;
     bump(d, c);
     bump(gp(c.grandPrix), c);
     // Latest "total of N for the 12 month period" printed by the FIA for this driver.
@@ -138,7 +137,7 @@ export function driverDetail(ds, slug, q = {}) {
   // Licence points timeline: one entry per case that awarded points, with the total printed by the FIA.
   const pointsTimeline = cases
     .filter((c) => c.licencePoints?.awarded > 0)
-    .map((c) => ({ date: c.date, grandPrix: c.grandPrix, infringementType: c.infringementType, awarded: c.licencePoints.awarded, total12m: c.licencePoints.total12m, synthetic: !!c.synthetic }));
+    .map((c) => ({ date: c.date, grandPrix: c.grandPrix, infringementType: c.infringementType, awarded: c.licencePoints.awarded, total12m: c.licencePoints.total12m }));
   // The driver's cases, points and deleted laps per Grand Prix, in calendar order (all events, so gaps are visible).
   const byGrandPrix = gpRows(ds, cases, deletedLaps);
   return { driver: name, slug, team: allCases[0]?.team ?? allLaps[0]?.team ?? null, types, stats, byGrandPrix, pointsTimeline, cases, deletedLaps };
@@ -177,10 +176,10 @@ export function casesByGp(ds, q = {}) {
 export function typeStats(ds) {
   const m = new Map();
   const get = (type) => {
-    if (!m.has(type)) m.set(type, { type, ...blank(), deletedLaps: 0, syntheticCases: 0 });
+    if (!m.has(type)) m.set(type, { type, ...blank(), deletedLaps: 0 });
     return m.get(type);
   };
-  for (const c of ds.cases) { bump(get(c.infringementType), c); if (c.synthetic) get(c.infringementType).syntheticCases++; }
+  for (const c of ds.cases) { bump(get(c.infringementType), c); }
   for (const l of ds.deletedLaps) get(l.infringementType).deletedLaps++;
   return [...m.values()].sort((a, b) => b.cases - a.cases || b.deletedLaps - a.deletedLaps || a.type.localeCompare(b.type));
 }

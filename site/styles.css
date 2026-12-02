@@ -61,12 +61,8 @@ header.top select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; 
 header.top select option { background: #1c1c21; color: #fff; text-transform: none; }
 
 
-.badge.syn { color: #fff; background: #c0262d; border-color: #c0262d; margin-left: .4rem; font-size: .68rem; }
-.synthetic-banner { background: #c0262d; color: #fff; padding: .5rem 1.2rem; font-weight: 600; font-size: .9rem; }
 .bar { display: inline-block; height: .55rem; background: var(--accent); border-radius: 2px; vertical-align: middle; }
 .decision { min-width: 24ch; }
-.badge.syn.mixed { background: transparent; color: #ff8a8f; }
-.synthetic-banner .realonly { margin-left: 1rem; font-weight: 500; white-space: nowrap; }
 
 :root { --on-accent: #fff; }
 @media (prefers-color-scheme: dark) { :root { --on-accent: #101018; } }
@@ -228,7 +224,7 @@ body.team-page .lower .muted { color: rgba(255, 255, 255, .8); }
 body.team-page .legend { margin: .6rem 0 0; font-size: 1.05rem; gap: .6rem 1.4rem; }
 body.team-page .legend i { width: .95rem; height: .95rem; }
 /* Outcome words in the tables (Penalizado, Reprimenda, Sin sanción): no circle, just coloured letters, a notch heavier than the rest. */
-.tablewrap.list .badge:not(.syn) { padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; font-weight: 600; letter-spacing: 0; }
+.tablewrap.list .badge { padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; font-weight: 600; letter-spacing: 0; }
 
 /* Arrows (Figma node 33:2037, the double chevron; one chevron of it is used, mirrored for "previous"). The SVG is a mask,
    so the colour is just a background and can change per use. Left and right arrows on the driver page: pager. */

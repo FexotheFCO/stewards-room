@@ -28,8 +28,7 @@ function loadData() {
 
 export async function api(path) {
   const data = await loadData();
-  const url = path + (realOnly() ? (path.includes('?') ? '&' : '?') + 'real=1' : '');
-  const { status, body } = handleApi(url, data);
+  const { status, body } = handleApi(path, data);
   if (status >= 400) throw new Error(body.error || `HTTP ${status}`);
   return structuredClone(body); // pages sort and tweak what they get: never hand out objects shared with the loaded dataset
 }
@@ -73,10 +72,6 @@ export function layout(active) {
       total: (m.events ?? []).length || m.gpsCovered.length,
       date: new Date(m.generatedAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }),
     });
-    if (m.synthetic) {
-      document.querySelector('header.top')?.insertAdjacentHTML('afterend', `<div class="synthetic-banner" role="alert">${esc(t('banner.synthetic'))} <label class="realonly"><input type="checkbox" id="realOnly"${realOnly() ? ' checked' : ''}> ${esc(t('toggle.realOnly'))}</label></div>`);
-      document.getElementById('realOnly')?.addEventListener('change', (e) => { try { localStorage.setItem('realOnly', e.target.checked ? '1' : '0'); } catch { /* private mode */ } location.reload(); });
-    }
     if (m.origin === 'seed') {
       document.querySelector('main')?.insertAdjacentHTML('afterbegin', `<div class="notice">${withCode(t('notice.seed'))}</div>`);
     }
@@ -89,20 +84,6 @@ export const outcomeBadge = (o) =>
 export const pdfLink = (url, label = t('common.pdf')) => { const u = safeUrl(url); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : '—'; };
 export const driverLink = (name, slug, profile) => `${avatarHtml(profile)}<a href="driver.html?d=${encodeURIComponent(slug)}">${esc(name)}</a>`;
 export { avatarHtml };
-/** Red tag for fake rows (only exists while --synthetic is on). */
-export const synBadge = (row) => {
-  // Rows with counts (driver / type aggregates): all fake -> SYNTHETIC, mixed -> "incl. synthetic". Single records use .synthetic.
-  const n = row.syntheticCases;
-  if (n !== undefined) {
-    if (!n) return '';
-    return n >= row.cases ? ` <span class="badge syn">${esc(t('badge.synthetic'))}</span>` : ` <span class="badge syn mixed">${esc(t('badge.syntheticIncl'))}</span>`;
-  }
-  return row.synthetic ? ` <span class="badge syn">${esc(t('badge.synthetic'))}</span>` : '';
-};
-
-/** Synthetic mode only: "Real data only" switch (kept in localStorage); the API drops fake rows when real=1. */
-export const realOnly = () => { try { return localStorage.getItem('realOnly') === '1'; } catch { return false; } };
-
 /** Licence points of a case: "+2 (total 4)", "0" (penalty without points) or "—" (not applicable). */
 export function pointsCell(c) {
   const p = c.licencePoints;
@@ -220,11 +201,11 @@ export const showError = (err) => {
 export const caseColumns = ({ withGp = true, withDriver = false } = {}) => [
   ...(withGp ? [{ key: 'grandPrix', label: t('col.gp'), sort: (r) => tData('gp', r.grandPrix), html: (r) => esc(tData('gp', r.grandPrix)) }] : []),
   ...(withDriver ? [
-    { key: 'driver', label: t('col.driver'), html: (r) => driverLink(r.driver, r.driverSlug) + synBadge(r) },
+    { key: 'driver', label: t('col.driver'), html: (r) => driverLink(r.driver, r.driverSlug) },
   ] : []),
   { key: 'infringementType', label: t('col.type'), sort: (r) => t('type.' + r.infringementType), html: (r) => esc(t('type.' + r.infringementType)) },
   { key: 'session', label: t('col.session'), html: (r) => esc(tData('session', r.session)) },
-  { key: 'fact', label: t('col.fact'), html: (r) => `<span title="${esc(t('common.originalText'))}">${esc(r.fact)}</span>${synBadge(r)}` },
+  { key: 'fact', label: t('col.fact'), html: (r) => `<span title="${esc(t('common.originalText'))}">${esc(r.fact)}</span>` },
   { key: 'outcome', label: t('col.outcome'), html: (r) => outcomeBadge(r.outcome) },
   { key: 'penaltyType', label: t('col.sanction'), sort: (r) => t('penalty.' + r.penaltyType), html: (r) => esc(t('penalty.' + r.penaltyType)) },
   { key: 'licencePoints', label: t('col.points'), num: true, sort: (r) => r.licencePoints?.awarded ?? -1, html: (r) => esc(pointsCell(r)) },

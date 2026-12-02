@@ -1,4 +1,4 @@
-import { api, layout, table, caseColumns, showError, esc, t, tData, synBadge, groupButtons, typesFromUrl, typesQuery } from '../app.js';
+import { api, layout, table, caseColumns, showError, esc, t, tData, groupButtons, typesFromUrl, typesQuery } from '../app.js';
 import { gpChart } from '../charts.js';
 layout('cases.html');
 document.title = `Stewards' Room · ${t('nav.cases')}`;
@@ -56,7 +56,7 @@ try {
   const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
   enter(document.getElementById('types'));
   table(document.getElementById('types'), [
-    { key: 'type', label: t('col.type'), sort: (r) => t('type.' + r.type), html: (r) => `<a href="cases.html?types=${encodeURIComponent(r.type)}">${esc(t('type.' + r.type))}</a>${synBadge(r)}` },
+    { key: 'type', label: t('col.type'), sort: (r) => t('type.' + r.type), html: (r) => `<a href="cases.html?types=${encodeURIComponent(r.type)}">${esc(t('type.' + r.type))}</a>` },
     { key: 'cases', label: t('col.cases'), num: true },
     { key: 'penalized', label: t('col.penalized'), num: true },
     { key: 'reprimands', label: t('col.reprimand'), num: true },
